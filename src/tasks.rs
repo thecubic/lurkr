@@ -98,7 +98,7 @@ pub async fn connection_collector() {
             }
             Poll::Pending => {
                 relax = true;
-                tracing::debug!("no connections to collect");
+                tracing::trace!("no connections to collect");
                 if conns_ended {
                     // still live connections but we're done accepting them
                     if !terminated {
